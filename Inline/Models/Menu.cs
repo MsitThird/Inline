@@ -20,7 +20,8 @@ public static class Menu {
         new MenuGroup {
             Title = "帶位安排", Icon = "iconHost", Controller = "Host",
             Pages = [
-                new MenuPage { Title = "帶位安排", Action = "Index" }
+                new MenuPage { Title = "帶位安排", Action = "Index" },
+                new MenuPage { Title = "帶位安排2", Action = "Index2" }
             ]
         },
         new MenuGroup {
