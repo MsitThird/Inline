@@ -24,16 +24,16 @@ public static class Menu {
             ]
         },
         new MenuGroup {
-            Title = "座位規劃", Icon = "iconSeats", Controller = "Seat",
-            Pages = [
-                new MenuPage { Title = "座位規劃", Action = "Index" }
-            ]
-        },
-        new MenuGroup {
             Title = "訂位管理", Icon = "iconArrive", Controller = "Booking",
             Pages = [
                 new MenuPage { Title = "訂位列表", Action = "Index" },
                 new MenuPage { Title = "訂位時段", Action = "Slots" }
+            ]
+        },
+        new MenuGroup {
+            Title = "營運分析", Icon = "iconChart", Controller = "Analytics",
+            Pages = [
+                new MenuPage { Title = "營運分析", Action = "Index" }
             ]
         },
         new MenuGroup {
@@ -43,15 +43,15 @@ public static class Menu {
             ]
         },
         new MenuGroup {
-            Title = "標籤庫設定", Icon = "iconTag", Controller = "Tag",
+            Title = "座位規劃", Icon = "iconSeats", Controller = "Seat",
             Pages = [
-                new MenuPage { Title = "標籤庫設定", Action = "Index" }
+                new MenuPage { Title = "座位規劃", Action = "Index" }
             ]
         },
         new MenuGroup {
-            Title = "營運分析", Icon = "iconChart", Controller = "Analytics",
+            Title = "標籤庫設定", Icon = "iconTag", Controller = "Tag",
             Pages = [
-                new MenuPage { Title = "營運分析", Action = "Index" }
+                new MenuPage { Title = "標籤庫設定", Action = "Index" }
             ]
         },
         new MenuGroup {
