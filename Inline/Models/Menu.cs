@@ -18,45 +18,45 @@ public static class Menu {
     // 要新增頁面時，在這裡加一筆
     public static MenuGroup[] Groups = [
         new MenuGroup {
-            Title = "帶位安排", Icon = "iconHost", Controller = "Host",
+            Title = "帶位安排", Icon = "IconHost", Controller = "Host",
             Pages = [
                 new MenuPage { Title = "帶位安排", Action = "Index" },
                 new MenuPage { Title = "帶位安排2", Action = "Index2" }
             ]
         },
         new MenuGroup {
-            Title = "訂位管理", Icon = "iconArrive", Controller = "booking",
+            Title = "訂位管理", Icon = "IconArrive", Controller = "booking",
             Pages = [
                 new MenuPage { Title = "訂位列表", Action = "Index" },
                 new MenuPage { Title = "訂位時段", Action = "Slots" }
             ]
         },
         new MenuGroup {
-            Title = "營運分析", Icon = "iconChart", Controller = "Analytics",
+            Title = "營運分析", Icon = "IconChart", Controller = "Analytics",
             Pages = [
                 new MenuPage { Title = "營運分析", Action = "Index" }
             ]
         },
         new MenuGroup {
-            Title = "員工帳號管理", Icon = "iconStaff", Controller = "Staff",
+            Title = "員工帳號管理", Icon = "IconStaff", Controller = "Staff",
             Pages = [
                 new MenuPage { Title = "員工帳號管理", Action = "Index" }
             ]
         },
         new MenuGroup {
-            Title = "座位規劃", Icon = "iconSeats", Controller = "Seat",
+            Title = "座位規劃", Icon = "IconSeats", Controller = "Seat",
             Pages = [
                 new MenuPage { Title = "座位規劃", Action = "Index" }
             ]
         },
         new MenuGroup {
-            Title = "標籤庫設定", Icon = "iconTag", Controller = "Tag",
+            Title = "標籤庫設定", Icon = "IconTag", Controller = "Tag",
             Pages = [
                 new MenuPage { Title = "標籤庫設定", Action = "Index" }
             ]
         },
         new MenuGroup {
-            Title = "設定", Icon = "iconSettings", Controller = "Setting",
+            Title = "設定", Icon = "IconSettings", Controller = "Setting",
             Pages = [
                 new MenuPage { Title = "帳戶資訊", Action = "Account" },
                 new MenuPage { Title = "訂位設定", Action = "Booking" },

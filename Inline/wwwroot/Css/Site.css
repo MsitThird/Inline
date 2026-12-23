@@ -1,0 +1,29 @@
+﻿:root {
+    --Bg: #eef2f7;
+    --Surface: #fff;
+    --Text: #172a42;
+    --Muted: #66788a;
+    --Line: #dce4ee;
+    --Primary: #2459bf;
+    --PrimaryText: #fff;
+    --Active: #dfeaff;
+    --Radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--Bg);
+    color: var(--Text);
+    font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    font-size: 14px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+}

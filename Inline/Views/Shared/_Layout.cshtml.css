@@ -1,41 +1,41 @@
 ﻿/* 選單的顏色和字型只用在 layout，不影響各頁內容 */
-.shell {
-    --tile: #3f2a1e;
-    --tileDark: #2b1b12;
-    --tileSoft: #5d4231;
-    --onTile: #fffaf2;
-    --paper: #fffcf5;
-    --ink: #2e211a;
-    --red: #bf3328;
+.Shell {
+    --Tile: #3f2a1e;
+    --TileDark: #2b1b12;
+    --TileSoft: #5d4231;
+    --OnTile: #fffaf2;
+    --Paper: #fffcf5;
+    --Ink: #2e211a;
+    --Red: #bf3328;
     display: grid;
     grid-template-columns: 236px minmax(0, 1fr);
     grid-template-rows: 74px 1fr;
     min-height: 100vh;
-    background-color: var(--tile);
+    background-color: var(--Tile);
     background-image: repeating-linear-gradient(0deg, #ffffff08 0 1px, transparent 1px 26px), repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 26px);
 }
 
-.side,
-.top {
-    color: var(--onTile);
+.Side,
+.Top {
+    color: var(--OnTile);
     font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     font-size: 16px;
 }
 
-.side a,
-.top a {
+.Side a,
+.Top a {
     color: inherit;
     text-decoration: none;
 }
 
-.icon {
+.Icon {
     flex: none;
     width: 26px;
     height: 26px;
 }
 
 /* 左側大類 */
-.side {
+.Side {
     grid-row: 1 / 3;
     position: sticky;
     top: 0;
@@ -45,18 +45,18 @@
     overflow-y: auto;
 }
 
-.shop {
+.Shop {
     padding: 24px 16px 0 24px;
     color: #fff;
     font: 700 27px/1.2 "LXGW WenKai TC", "DFKai-SB", serif;
     overflow-wrap: anywhere;
 }
 
-.nav {
+.Nav {
     padding: 36px 0 18px 12px;
 }
 
-.nav a {
+.Nav a {
     display: flex;
     align-items: center;
     gap: 13px;
@@ -66,21 +66,21 @@
     font-weight: 500;
 }
 
-.nav a:hover {
-    background: var(--tileSoft);
+.Nav a:hover {
+    background: var(--TileSoft);
 }
 
-.nav a.active {
-    background: var(--paper);
-    color: var(--ink);
+.Nav a.Active {
+    background: var(--Paper);
+    color: var(--Ink);
     font-weight: 700;
 }
 
-.nav a.active .icon {
-    color: var(--red);
+.Nav a.Active .Icon {
+    color: var(--Red);
 }
 
-.who {
+.Who {
     display: flex;
     align-items: baseline;
     gap: 8px;
@@ -89,19 +89,19 @@
     font-size: 15px;
 }
 
-.logout {
+.Logout {
     margin-left: auto;
 }
 
 /* 上方小類 */
-.top {
+.Top {
     display: flex;
     align-items: flex-end;
     min-width: 0;
     padding-left: 26px;
 }
 
-.tabs {
+.Tabs {
     display: flex;
     gap: 2px;
     min-width: 0;
@@ -110,7 +110,7 @@
     scrollbar-width: none;
 }
 
-.tabs a {
+.Tabs a {
     position: relative;
     z-index: 0;
     display: flex;
@@ -122,46 +122,46 @@
 }
 
 /* 標籤的梯形底色 */
-.tabs a::before {
+.Tabs a::before {
     content: "";
     position: absolute;
     inset: 0 3px;
     z-index: -1;
     border-radius: 7px 7px 0 0;
-    background: var(--tileDark);
+    background: var(--TileDark);
     transform: perspective(60px) rotateX(9deg);
     transform-origin: bottom;
 }
 
-.tabs a:hover::before {
-    background: var(--tileSoft);
+.Tabs a:hover::before {
+    background: var(--TileSoft);
 }
 
-.tabs a.active {
-    color: var(--ink);
+.Tabs a.Active {
+    color: var(--Ink);
     font-weight: 700;
 }
 
-.tabs a.active::before {
-    background: var(--paper);
+.Tabs a.Active::before {
+    background: var(--Paper);
 }
 
-.side a:focus-visible,
-.top a:focus-visible {
+.Side a:focus-visible,
+.Top a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: -4px;
 }
 
 /* 各頁內容 */
-.main {
+.Main {
     min-width: 0;
     padding: 34px 44px 40px;
     border-radius: 12px 0 0 0;
-    background: var(--paper);
+    background: var(--Paper);
 }
 
 /* 手機：左側選單平常收起來 */
-.menuBtn {
+.MenuBtn {
     display: none;
     padding: 11px;
     border: 0;
@@ -169,30 +169,30 @@
     color: #fff;
 }
 
-.scrim {
+.Scrim {
     display: none;
 }
 
 @media (max-width: 860px) {
-    .shell {
+    .Shell {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: 64px 1fr;
     }
 
-    .side {
+    .Side {
         display: none;
         position: fixed;
         left: 0;
         z-index: 6;
         width: 262px;
-        background: var(--tile);
+        background: var(--Tile);
     }
 
-    .navOpen .side {
+    .NavOpen .Side {
         display: flex;
     }
 
-    .navOpen .scrim {
+    .NavOpen .Scrim {
         display: block;
         position: fixed;
         inset: 0;
@@ -200,19 +200,19 @@
         background: #24170fa6;
     }
 
-    .top {
+    .Top {
         padding-left: 6px;
     }
 
-    .menuBtn {
+    .MenuBtn {
         display: block;
     }
 
-    .tabs a {
+    .Tabs a {
         padding: 0 18px;
     }
 
-    .main {
+    .Main {
         padding: 24px 18px 32px;
         border-radius: 0;
     }

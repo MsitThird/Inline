@@ -1,15 +1,15 @@
-﻿var builder = WebApplication.CreateBuilder(args);
+﻿var Builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+Builder.Services.AddControllersWithViews();
 
-var app = builder.Build();
+var App = Builder.Build();
 
-app.UseHttpsRedirection();
+App.UseHttpsRedirection();
 
-app.MapStaticAssets();
+App.MapStaticAssets();
 
-app.MapControllerRoute(
+App.MapControllerRoute(
     name: "default",
     pattern: "{controller=Booking}/{action=Index}/{id?}");
 
-app.Run();
+App.Run();
