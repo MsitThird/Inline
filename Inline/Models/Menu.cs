@@ -25,7 +25,7 @@ public static class Menu {
             ]
         },
         new MenuGroup {
-            Title = "訂位管理", Icon = "iconArrive", Controller = "Booking",
+            Title = "訂位管理", Icon = "iconArrive", Controller = "booking",
             Pages = [
                 new MenuPage { Title = "訂位列表", Action = "Index" },
                 new MenuPage { Title = "訂位時段", Action = "Slots" }
