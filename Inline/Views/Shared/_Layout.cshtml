@@ -6,8 +6,8 @@
     // 用目前的 Controller 和 Action 找出選單中的位置
     var controller = ViewContext.ActionDescriptor.RouteValues["controller"];
     var action = ViewContext.ActionDescriptor.RouteValues["action"];
-    var group = Menu.Groups.FirstOrDefault(g => g.Controller == controller);
-    var current = group?.Pages.FirstOrDefault(p => p.Action == action);
+    var group = Menu.Groups.FirstOrDefault(g => string.Equals(g.Controller, controller, StringComparison.OrdinalIgnoreCase));
+    var current = group?.Pages.FirstOrDefault(p => string.Equals(p.Action, action, StringComparison.OrdinalIgnoreCase));
 
     // 不在選單上的頁面，自己設定 ViewData["Title"]
     var title = ViewData["Title"] ?? current?.Title;
