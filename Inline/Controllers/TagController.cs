@@ -2,12 +2,8 @@
 
 namespace Inline.Controllers;
 
-public class HomeController : Controller {
+public class TagController : Controller {
     public IActionResult Index() {
-        return View();
-    }
-
-    public IActionResult Privacy() {
         return View();
     }
 }
