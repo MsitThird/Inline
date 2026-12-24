@@ -1,33 +1,6 @@
-﻿@{
-    // 畫布上的方塊，之後改成從資料庫讀取
-    var Blocks = new[] {
-        new { Name = "A1", X = 80, Y = 60 },
-        new { Name = "A2", X = 280, Y = 60 },
-        new { Name = "B1", X = 80, Y = 240 },
-        new { Name = "C1", X = 1800, Y = 1800 }
-    };
-}
-<div class="HostPage">
-    @* 固定在上面，不跟著畫布捲動 *@
-    <div class="Toolbar">
-        <h1>帶位安排</h1>
-        <button type="button">固定的按鈕</button>
-        <button type="button">固定的按鈕</button>
-        <button type="button" id="ZoomOut" aria-label="縮小">－</button>
-        <span id="ZoomText">100%</span>
-        <button type="button" id="ZoomIn" aria-label="放大">＋</button>
-    </div>
-
-    @* Board 是看得到的範圍，Canvas 是裡面的大畫布 *@
-    <div class="Board" id="Board">
-        <div class="Canvas" id="Canvas">
-            @foreach (var Block in Blocks) {
-                <div class="Block" style="left: @(Block.X)px; top: @(Block.Y)px">@Block.Name</div>
-            }
-        </div>
-    </div>
+﻿<div class="container">
+    <h1>帶位安排</h1>
+    <button>固定的按鈕</button>
+    <button>固定的按鈕</button>
+    <div></div>
 </div>
-
-@section Scripts {
-    <script src="~/Js/Host.js" asp-append-version="true"></script>
-}

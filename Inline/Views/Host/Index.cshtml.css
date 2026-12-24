@@ -1,46 +1,19 @@
-﻿/* 整頁剛好一個畫面高：扣掉上方標籤 44px 和 Main 的上下留白 36px */
-.HostPage {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    height: calc(100vh - 80px);
-}
-
-.Toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-}
-
-.Toolbar button {
-    min-width: 44px;
-    height: 44px;
-}
-
-/* 超出的畫布在這裡面捲動 */
-.Board {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    border: 1px solid blue;
-    cursor: grab;
-    user-select: none;
-}
-
-.Canvas {
-    position: relative;
+/* CSS for Index view */
+div {
     width: 2000px;
     height: 2000px;
+    border: blue solid 1px;
 }
 
-/* 位置由 left（X）和 top（Y）決定 */
-.Block {
-    position: absolute;
-    display: grid;
-    place-items: center;
-    width: 120px;
-    height: 120px;
-    border: 1px solid blue;
-    background: #fff;
+button {
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
 }
