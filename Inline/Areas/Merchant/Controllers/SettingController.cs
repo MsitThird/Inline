@@ -4,15 +4,7 @@ namespace Inline.Areas.Merchant.Controllers;
 
 [Area("Merchant")]
 public class SettingController : Controller {
-    public IActionResult Account() {
-        return View();
-    }
-
-    public IActionResult Booking() {
-        return View();
-    }
-
-    public IActionResult Display() {
+    public IActionResult Index() {
         return View();
     }
 }

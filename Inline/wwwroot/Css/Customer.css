@@ -7,13 +7,6 @@ body {
     font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
-.Nav {
-    display: flex;
-    gap: 16px;
-    padding: 12px 20px;
-    border-bottom: 1px solid #ccc;
-}
-
 .Main {
     padding: 16px 20px;
 }

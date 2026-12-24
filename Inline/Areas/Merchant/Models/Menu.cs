@@ -26,8 +26,7 @@ public static class Menu {
         new MenuGroup {
             Title = "訂位管理", Icon = "IconArrive", Controller = "booking",
             Pages = [
-                new MenuPage { Title = "訂位列表", Action = "Index" },
-                new MenuPage { Title = "訂位時段", Action = "Slots" }
+                new MenuPage { Title = "訂位列表", Action = "Index" }
             ]
         },
         new MenuGroup {
@@ -57,9 +56,7 @@ public static class Menu {
         new MenuGroup {
             Title = "設定", Icon = "IconSettings", Controller = "Setting",
             Pages = [
-                new MenuPage { Title = "帳戶資訊", Action = "Account" },
-                new MenuPage { Title = "訂位設定", Action = "Booking" },
-                new MenuPage { Title = "顯示設定", Action = "Display" }
+                new MenuPage { Title = "設定", Action = "Index" }
             ]
         }
     ];

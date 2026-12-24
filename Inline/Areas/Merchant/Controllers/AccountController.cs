@@ -4,7 +4,7 @@ namespace Inline.Areas.Merchant.Controllers;
 
 [Area("Merchant")]
 public class AccountController : Controller {
-    public IActionResult Login() {
+    public IActionResult Index() {
         return View();
     }
 }
