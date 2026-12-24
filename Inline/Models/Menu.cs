@@ -21,7 +21,6 @@ public static class Menu {
             Title = "帶位安排", Icon = "IconHost", Controller = "Host",
             Pages = [
                 new MenuPage { Title = "帶位安排", Action = "Index" },
-                new MenuPage { Title = "帶位安排2", Action = "Index2" }
             ]
         },
         new MenuGroup {
