@@ -119,6 +119,17 @@
     display: flex;
 }
 
+/* 有滑鼠的裝置：移到左側就展開，移開就收起來 */
+@media (hover: hover) {
+    .Side:hover {
+        width: 200px;
+    }
+
+    .Side:hover .Who {
+        display: flex;
+    }
+}
+
 .Logout {
     margin-left: auto;
 }
