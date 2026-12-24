@@ -1,4 +1,4 @@
-﻿// 手機版左側選單的開關
+﻿// 左側選單的展開和收合
 const Shell = document.getElementById('Shell');
 const MenuBtn = document.getElementById('MenuBtn');
 const Scrim = document.getElementById('Scrim');
@@ -8,5 +8,5 @@ function SetMenu(Open) {
     MenuBtn.setAttribute('aria-expanded', Open);
 }
 
-MenuBtn.addEventListener('click', () => SetMenu(true));
+MenuBtn.addEventListener('click', () => SetMenu(!Shell.classList.contains('NavOpen')));
 Scrim.addEventListener('click', () => SetMenu(false));

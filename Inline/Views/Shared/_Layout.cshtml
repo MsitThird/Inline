@@ -24,12 +24,19 @@
 </head>
 <body>
     <div class="Shell" id="Shell">
-        @* 左側大類 *@
+        @* 左側大類：平常只有圖示，按選單鈕才展開文字 *@
         <aside class="Side" id="Side">
-            <div class="Shop">@ShopName</div>
+            <div class="Head">
+                <button type="button" class="MenuBtn" id="MenuBtn" aria-label="功能選單" aria-controls="Side" aria-expanded="false">
+                    <svg class="Icon" aria-hidden="true">
+                        <use href="@Url.Content("~/Img/Icons.svg")#IconMenu"></use>
+                    </svg>
+                </button>
+                <div class="Shop">@ShopName</div>
+            </div>
             <nav class="Nav" aria-label="主選單">
                 @foreach (var Group in Menu.Groups) {
-                    <a href="@Url.Action(Group.Pages[0].Action, Group.Controller)" class="@(Group == CurrentGroup ? "Active" : null)">
+                    <a href="@Url.Action(Group.Pages[0].Action, Group.Controller)" class="@(Group == CurrentGroup ? "Active" : null)" title="@Group.Title">
                         <svg class="Icon" aria-hidden="true">
                             <use href="@Url.Content("~/Img/Icons.svg")#@Group.Icon"></use>
                         </svg>
@@ -47,11 +54,6 @@
 
         @* 上方小類 *@
         <header class="Top">
-            <button type="button" class="MenuBtn" id="MenuBtn" aria-label="功能選單" aria-controls="Side" aria-expanded="false">
-                <svg class="Icon" aria-hidden="true">
-                    <use href="@Url.Content("~/Img/Icons.svg")#IconMenu"></use>
-                </svg>
-            </button>
             @if (CurrentGroup != null) {
                 <nav class="Tabs" aria-label="@CurrentGroup.Title">
                     @foreach (var Page in CurrentGroup.Pages) {
