@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Inline.Controllers;
+namespace Inline.Areas.Admin.Controllers;
 
-public class StaffController : Controller {
+[Area("Admin")]
+public class HomeController : Controller {
     public IActionResult Index() {
         return View();
     }

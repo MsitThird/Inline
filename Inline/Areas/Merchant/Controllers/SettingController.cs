@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Inline.Controllers;
+namespace Inline.Areas.Merchant.Controllers;
 
+[Area("Merchant")]
 public class SettingController : Controller {
     public IActionResult Account() {
         return View();

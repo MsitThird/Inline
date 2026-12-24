@@ -1,74 +1,25 @@
-﻿@inject IConfiguration Config
-@{
-    // 商家名稱，之後有資料庫時改這一行就好
-    var ShopName = Config["ShopName"];
-
-    // 用目前的 Controller 和 Action 找出選單中的位置
-    var ControllerName = ViewContext.ActionDescriptor.RouteValues["controller"];
-    var ActionName = ViewContext.ActionDescriptor.RouteValues["action"];
-    var CurrentGroup = Menu.Groups.FirstOrDefault(Group => string.Equals(Group.Controller, ControllerName, StringComparison.OrdinalIgnoreCase));
-    var CurrentPage = CurrentGroup?.Pages.FirstOrDefault(Page => string.Equals(Page.Action, ActionName, StringComparison.OrdinalIgnoreCase));
-
-    // 不在選單上的頁面，自己設定 ViewData["Title"]
-    var Title = ViewData["Title"] ?? CurrentPage?.Title;
-}
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@Title - @ShopName</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@@700&family=Noto+Sans+TC:wght@@400..700&display=swap" />
-    <link rel="stylesheet" href="~/Css/Site.css" asp-append-version="true" />
+    <title>@ViewData["Title"] - Inline</title>
+    <link rel="stylesheet" href="~/Css/Customer.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Inline.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <div class="Shell" id="Shell">
-        @* 左側大類：平常只有圖示，按選單鈕才展開文字 *@
-        <aside class="Side" id="Side">
-            <div class="Head">
-                <button type="button" class="MenuBtn" id="MenuBtn" aria-label="功能選單" aria-controls="Side" aria-expanded="false">
-                    <svg class="Icon" aria-hidden="true">
-                        <use href="@Url.Content("~/Img/Icons.svg")#IconMenu"></use>
-                    </svg>
-                </button>
-                <div class="Shop">@ShopName</div>
-            </div>
-            <nav class="Nav" aria-label="主選單">
-                @foreach (var Group in Menu.Groups) {
-                    <a href="@Url.Action(Group.Pages[0].Action, Group.Controller)" class="@(Group == CurrentGroup ? "Active" : null)" title="@Group.Title">
-                        <svg class="Icon" aria-hidden="true">
-                            <use href="@Url.Content("~/Img/Icons.svg")#@Group.Icon"></use>
-                        </svg>
-                        @Group.Title
-                    </a>
-                }
-            </nav>
-            <div class="Who">
-                <strong>王小明</strong>
-                <span>店長</span>
-                <a class="Logout">登出</a>
-            </div>
-        </aside>
-        <div class="Scrim" id="Scrim"></div>
+    <header class="Top">
+        <nav class="Nav" aria-label="主選單">
+            <a asp-controller="Home" asp-action="Index">首頁</a>
+            <a asp-controller="Store" asp-action="Index">店家介紹</a>
+            <a asp-controller="Booking" asp-action="Index">線上訂位</a>
+        </nav>
+    </header>
 
-        @* 上方小類 *@
-        <header class="Top">
-            @if (CurrentGroup != null) {
-                <nav class="Tabs" aria-label="@CurrentGroup.Title">
-                    @foreach (var Page in CurrentGroup.Pages) {
-                        <a href="@Url.Action(Page.Action, CurrentGroup.Controller)" class="@(Page == CurrentPage ? "Active" : null)" aria-current="@(Page == CurrentPage ? "page" : null)">@Page.Title</a>
-                    }
-                </nav>
-            }
-        </header>
+    <main class="Main">
+        @RenderBody()
+    </main>
 
-        <main class="Main">
-            @RenderBody()
-        </main>
-    </div>
-
-    <script src="~/Js/Site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

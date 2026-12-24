@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Inline.Controllers;
+namespace Inline.Areas.Merchant.Controllers;
 
+[Area("Merchant")]
 public class AnalyticsController : Controller {
     public IActionResult Index() {
         return View();

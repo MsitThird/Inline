@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Inline.Controllers;
+namespace Inline.Areas.Admin.Controllers;
 
-public class TagController : Controller {
+[Area("Admin")]
+public class StoreController : Controller {
     public IActionResult Index() {
         return View();
     }

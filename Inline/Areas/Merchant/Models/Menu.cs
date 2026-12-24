@@ -1,4 +1,4 @@
-﻿namespace Inline.Models;
+﻿namespace Inline.Areas.Merchant.Models;
 
 // 上方小類
 public class MenuPage {
