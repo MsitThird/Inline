@@ -2,7 +2,20 @@
 
 // 上方小類
 public class MenuPage {
-    public string Title { get; set; } = "";
+    // 一定要填，空白就報錯
+    public required string Title {
+        get;
+
+        // 只有建立的時候可以填，之後不能改
+        init {
+            if (string.IsNullOrWhiteSpace(value)) {
+                throw new Exception("Menu.cs 的小類沒有填 Title");
+            }
+
+            field = value;
+        }
+    }
+
     public string Action { get; set; } = "";
 }
 
