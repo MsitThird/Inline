@@ -1,7 +1,7 @@
 ﻿@inject IConfiguration Config
 @{
     // 商家名稱，之後有資料庫時改這一行就好
-    var ShopName = Config["ShopName"];
+    string? ShopName = Config["ShopName"];
 
     // 用目前的 Controller 和 Action 找出選單中的位置
     var ControllerName = ViewContext.ActionDescriptor.RouteValues["controller"];
@@ -9,15 +9,22 @@
     var CurrentGroup = Menu.Groups.FirstOrDefault(Group => string.Equals(Group.Controller, ControllerName, StringComparison.OrdinalIgnoreCase));
     var CurrentPage = CurrentGroup?.Pages.FirstOrDefault(Page => string.Equals(Page.Action, ActionName, StringComparison.OrdinalIgnoreCase));
 
-    // 不在選單上的頁面，自己設定 ViewData["Title"]
-    var Title = ViewData["Title"] ?? CurrentPage?.Title;
+    string VDTitle = ViewData["Title"]?.ToString()?.Trim() ?? "";
+    string MenuTitle = CurrentPage?.Title?.Trim() ?? "";
+    string SName = ShopName?.Trim() ?? "";
+
+    // 小類：頁面自己寫的 → 選單的 → 商家後台
+    string Name = VDTitle != "" ? VDTitle : MenuTitle != "" ? MenuTitle : "商家後台";
+
+    // 有店名才加上「 - 店名」
+    string Title = SName != "" ? $"{Name} - {SName}" : Name;
 }
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@Title - @ShopName</title>
+    <title>@Title</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@@700&family=Noto+Sans+TC:wght@@400..700&display=swap" />
     <link rel="stylesheet" href="~/Css/Merchant.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Inline.styles.css" asp-append-version="true" />
