@@ -12,7 +12,7 @@ App.MapStaticAssets();
 App.MapAreaControllerRoute(
                            name: "Merchant",
                            areaName: "Merchant",
-                           pattern: "Merchant/{controller=Home}/{action=Index}/{id?}");
+                           pattern: "Merchant/{controller=Booking}/{action=Index}/{id?}");
 
 
 // 平台後台，網址 /Admin 開頭
