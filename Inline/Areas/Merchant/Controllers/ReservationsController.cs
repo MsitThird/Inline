@@ -3,7 +3,7 @@
 namespace Inline.Areas.Merchant.Controllers;
 
 [Area("Merchant")]
-public class BookingController : Controller {
+public class ReservationsController : Controller {
     public IActionResult Index() {
         return View();
     }
