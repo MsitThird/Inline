@@ -6,7 +6,7 @@ namespace Inline.Areas.Merchant.Controllers;
 
 [Area("Merchant")]
 public class SettingController : Controller {
-    private readonly StoreBasicInfoService _service 
+    private readonly IStoreBasicInfoService _service 
         = new StoreBasicInfoService();
 
     // GET: 取得商家基本資料

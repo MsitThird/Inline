@@ -2,8 +2,9 @@
 
 namespace Inline.Areas.Merchant.Services;
 
-public class StoreBasicInfoService {
-    // 取得商家基本資訊(目前使用 Mock Data)
+public class StoreBasicInfoService : IStoreBasicInfoService 
+    {
+    // 保留原本的 Mock Data 與驗證邏輯
     public StoreBasicInfoViewModel GetStoreBasicInfo() {
         var model = new StoreBasicInfoViewModel {
             StoreName = "MVC測試餐廳",
