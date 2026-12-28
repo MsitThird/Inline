@@ -1,1 +1,69 @@
-﻿<h1>設定</h1>
+﻿@model Inline.Areas.Merchant.ViewModels.StoreBasicInfoViewModel
+<h1>設定</h1>
+
+<h2>商家基本資訊</h2>
+
+<p>@ViewBag.Message</p>
+
+<form asp-area="Merchant"
+	  asp-controller="Setting"
+	  asp-action="Index"
+	  method="post">
+
+	<div asp-validation-summary="ModelOnly"
+		 class="text-danger"></div>
+
+	<div>
+		<label asp-for="StoreName">商家名稱</label>
+		<input asp-for="StoreName" />
+		<span asp-validation-for="StoreName"
+			  class="text-danger"></span>
+	</div>
+
+	<div>
+		<label>餐廳電話</label>
+		<input asp-for="Phone" />
+	</div>
+
+	<div>
+		<label asp-for="Email">聯絡信箱</label>
+		<input asp-for="Email" />
+		<span asp-validation-for="Email"
+			  class="text-danger"></span>
+	</div>
+
+	<div>
+		<label>城市</label>
+		<input asp-for="City"/>
+	</div>
+
+	<div>
+		<label>行政區</label>
+		<input asp-for="District"/>
+	</div>
+
+	<div>
+		<label>詳細地址</label>
+		<input asp-for="Address"/>
+	</div>
+
+	<div>
+		<label asp-for="MinPricePerson">最低人均消費</label>
+		<input asp-for="MinPricePerson" type="number" />
+		<span asp-validation-for="MinPricePerson"
+			  class="text-danger"></span>
+	</div>
+
+	<div>
+		<label asp-for="MaxPricePerson">最高人均消費</label>
+		<input asp-for="MaxPricePerson" type="number" />
+		<span asp-validation-for="MaxPricePerson"
+			  class="text-danger"></span>
+	</div>
+
+	<a asp-area="Merchant"
+	   asp-controller="Setting"
+	   asp-action="Index">取消</a>
+
+	<button type="submit">儲存</button>
+</form>
