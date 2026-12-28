@@ -1,0 +1,1 @@
+"Data Source=.\SQLExpress;Initial Catalog=tiff_practice;Integrated Security=True;Encrypt=False"
