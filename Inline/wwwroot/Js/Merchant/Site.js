@@ -1,4 +1,4 @@
-﻿// 左側選單的展開和收合，只有小於 1280px 時用得到
+﻿// 左側選單的展開和收合，只有平板（≦ 1280px）用得到
 const Shell = document.getElementById('Shell');
 const MenuBtn = document.getElementById('MenuBtn');
 const Main = document.querySelector('.Main');
