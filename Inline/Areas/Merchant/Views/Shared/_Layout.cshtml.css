@@ -179,8 +179,8 @@
     background: var(--Paper);
 }
 
-/* 1280px 以上：左側固定展開，沒有選單鈕 */
-@media (min-width: 1280px) {
+/* 桌機（＞ 1280px）：左側固定展開，沒有選單鈕 */
+@media (min-width: 1280.02px) {
     .Shell {
         grid-template-columns: 200px minmax(0, 1fr);
     }
@@ -194,8 +194,8 @@
     }
 }
 
-/* 小於 1280px：左側只露出圖示，按選單鈕展開時蓋在內容上面 */
-@media (max-width: 1279.98px) {
+/* 平板（≦ 1280px）：左側只露出圖示，按選單鈕展開時蓋在內容上面 */
+@media (max-width: 1280px) {
     .Shell {
         grid-template-columns: 52px minmax(0, 1fr);
     }
