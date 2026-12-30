@@ -1,7 +1,7 @@
-﻿// 左側選單的展開和收合
+﻿// 左側選單的展開和收合，只有平板（≦ 1280px）用得到
 const Shell = document.getElementById('Shell');
 const MenuBtn = document.getElementById('MenuBtn');
-const Scrim = document.getElementById('Scrim');
+const Main = document.querySelector('.Main');
 
 function SetMenu(Open) {
     Shell.classList.toggle('NavOpen', Open);
@@ -9,4 +9,4 @@ function SetMenu(Open) {
 }
 
 MenuBtn.addEventListener('click', () => SetMenu(!Shell.classList.contains('NavOpen')));
-Scrim.addEventListener('click', () => SetMenu(false));
+Main.addEventListener('click', () => SetMenu(false));
