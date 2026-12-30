@@ -38,5 +38,24 @@ public class SettingController : Controller {
 
         return View(model);
     }
+    public IActionResult BusinessHours() {
+        return View();
+    }
+
+    public IActionResult BookingPolicies() {
+        return View();
+    }
+
+    public IActionResult NotificationSettings() {
+        return View();
+    }
+
+    public IActionResult Subscription() {
+        return View();
+    }
+
+    public IActionResult Display() {
+        return View();
+    }
 
 }
