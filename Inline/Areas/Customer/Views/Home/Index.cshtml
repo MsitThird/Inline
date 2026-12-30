@@ -2,3 +2,13 @@
     ViewData["Title"] = "消費者首頁";
 }
 <h1>消費者首頁</h1>
+
+@section Scripts {
+    @* 開發時用會顯示警告的版本，正式環境用壓縮版 *@
+    <environment include="Development">
+        <script src="~/Lib/vue/vue.global.js" asp-append-version="true"></script>
+    </environment>
+    <environment exclude="Development">
+        <script src="~/Lib/vue/vue.global.prod.js" asp-append-version="true"></script>
+    </environment>
+}

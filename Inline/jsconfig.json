@@ -2,9 +2,16 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "checkJs": false,
     "typeRoots": ["./Types"],
-    "types": ["jquery"]
+    "types": ["jquery", "vue-global"],
+    "paths": {
+      "vue": ["./Types/vue/index.d.ts"],
+      "@vue/*": ["./Types/@vue/*/index.d.ts"],
+      "csstype": ["./Types/csstype/index.d.ts"]
+    }
   },
   "include": ["wwwroot/Js/**/*.js", "Areas/**/*.cshtml.js"]
 }
