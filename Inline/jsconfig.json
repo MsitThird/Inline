@@ -6,7 +6,7 @@
     "moduleResolution": "bundler",
     "checkJs": false,
     "typeRoots": ["./Types"],
-    "types": ["jquery", "vue-global"],
+    "types": ["jquery", "vue-global", "jquery-hints"],
     "paths": {
       "vue": ["./Types/vue/index.d.ts"],
       "@vue/*": ["./Types/@vue/*/index.d.ts"],
