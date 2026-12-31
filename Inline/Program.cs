@@ -1,6 +1,13 @@
-﻿var Builder = WebApplication.CreateBuilder(args);
+﻿using Inline.Areas.Merchant.Services;
+
+var Builder = WebApplication.CreateBuilder(args);
 
 Builder.Services.AddControllersWithViews();
+
+// 註冊商家基本資料服務
+Builder.Services.AddScoped<
+    IStoreBasicInfoService,
+    StoreBasicInfoService>();
 
 var App = Builder.Build();
 
