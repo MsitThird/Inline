@@ -39,37 +39,45 @@ public static class Menu {
         new MenuGroup {
             Title = "訂位管理", Icon = "IconArrive", Controller = "Reservations",
             Pages = [
-                new MenuPage { Title = "訂位列表", Action = "Index" }
+                new MenuPage { Title = "訂位列表", Action = "Index" },
+                new MenuPage { Title = "訂位時段", Action = "TimeSlots" },
+                new MenuPage { Title = "顧客總表", Action = "Customers" }
             ]
         },
         new MenuGroup {
             Title = "營運分析", Icon = "IconChart", Controller = "Analytics",
             Pages = [
-                new MenuPage { Title = "營運分析", Action = "Index" }
+                new MenuPage { Title = "人流分析", Action = "Index" },
+                new MenuPage { Title = "回訪分析", Action = "Retention" }
             ]
         },
         new MenuGroup {
             Title = "員工帳號管理", Icon = "IconStaff", Controller = "Staff",
             Pages = [
-                new MenuPage { Title = "員工帳號管理", Action = "Index" }
+                new MenuPage { Title = "員工帳號列表", Action = "Index" }
             ]
         },
         new MenuGroup {
             Title = "座位規劃", Icon = "IconSeats", Controller = "Seat",
             Pages = [
-                new MenuPage { Title = "座位規劃", Action = "Index" }
+                new MenuPage { Title = "座位規劃表", Action = "Index" }
             ]
         },
         new MenuGroup {
             Title = "標籤庫設定", Icon = "IconTag", Controller = "Tag",
             Pages = [
-                new MenuPage { Title = "標籤庫設定", Action = "Index" }
+                new MenuPage { Title = "標籤庫", Action = "Index" }
             ]
         },
         new MenuGroup {
             Title = "設定", Icon = "IconSettings", Controller = "Setting",
             Pages = [
-                new MenuPage { Title = "設定", Action = "Index" }
+                new MenuPage { Title = "店家基本資訊", Action = "Index" },
+                new MenuPage { Title = "營業時間", Action = "BusinessHours" },
+                new MenuPage { Title = "訂位規則", Action = "BookingPolicies" },
+                new MenuPage { Title = "通知設定", Action = "NotificationSettings" },
+                new MenuPage { Title = "顯示設定", Action = "Display" },
+                new MenuPage { Title = "訂閱方案", Action = "Subscription" }
             ]
         }
     ];
