@@ -3,15 +3,41 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"]</title>
+    <title>@ViewData["Title"]｜開發端</title>
     <link rel="stylesheet" href="~/Css/Admin.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Inline.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="AdminLayout">
+    <aside id="AdminSide">
+        <button class="MenuBtn" type="button" aria-label="切換功能選單" aria-controls="AdminNav" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <strong>開發端後台</strong>
+        <nav id="AdminNav" aria-label="平台管理">
+            <a title="商家訂閱紀錄" aria-label="商家訂閱紀錄" asp-area="Admin" asp-controller="Home" asp-action="Index"
+               class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4z M8 8h8M8 12h8M8 16h5"/></svg>
+                <span class="NavText"><span class="NavPrefix">商家</span>訂閱紀錄</span>
+            </a>
+            <a title="平台營運分析" aria-label="平台營運分析" asp-area="Admin" asp-controller="Home" asp-action="PlatformAnalytics"
+               class="@(ViewContext.RouteData.Values["action"]?.ToString() == "PlatformAnalytics" ? "active" : "")">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 17v-5m5 5V5m5 12V9"/></svg>
+                <span class="NavText"><span class="NavPrefix">平台</span>營運分析</span>
+            </a>
+        </nav>
+        <div class="Who">
+            <strong>@(User.Identity?.Name ?? "使用者")</strong>
+            <span>@(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "職稱")</span>
+            <button type="button" class="Logout" disabled title="尚未串接登出功能">登出</button>
+        </div>
+    </aside>
     <main class="Main">
+        @* <header class="AdminPageHeader">平台管理 <span>示範資料</span></header> *@
+        <h1 class="AdminPageTitle">@ViewData["Title"]</h1>
         @RenderBody()
     </main>
 
+    <script src="~/Js/Admin/Site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

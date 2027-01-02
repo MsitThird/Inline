@@ -1,0 +1,96 @@
+﻿/*h1{
+    background-color:deeppink;
+}
+span{
+    background-color:antiquewhite;
+}*/
+
+/* 原本 Layout 內的商家訂閱紀錄示範樣式；僅作用於原先註解中的示範 article */
+/*.AdminSubscriptionDemo,
+.AdminSubscriptionDemo * {
+    box-sizing: border-box;
+}
+
+.AdminSubscriptionDemo {
+    min-width: 0;
+    background: white;
+    border: 1px solid #e1e7ed;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.AdminSubscriptionDemo form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.AdminSubscriptionDemo form {
+    padding: 22px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.AdminSubscriptionDemo input,
+.AdminSubscriptionDemo select {
+    font: inherit;
+    padding: 8px 14px;
+    border: 1px solid #ced8e1;
+    border-radius: 6px;
+    background: white;
+    color: inherit;
+    max-width: 100%;
+}
+
+.AdminSubscriptionDemo input {
+    width: 300px;
+}
+
+.AdminSubscriptionDemo div {
+    overflow: auto;
+}
+
+.AdminSubscriptionDemo table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.AdminSubscriptionDemo td,
+.AdminSubscriptionDemo th {
+    padding: 18px 22px;
+    border-top: 1px solid #edf0f5;
+}
+
+.AdminSubscriptionDemo th {
+    background: #f2f6fa;
+    color: #526880;
+    font-size: 14px;
+}
+
+.AdminSubscriptionDemo span {
+    background: #e0f5ef;
+    color: #116854;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+.AdminSubscriptionDemo span.soon {
+    background: #fff2db;
+    color: #905415;
+}
+
+.AdminSubscriptionDemo span.past {
+    background: #edf0f4;
+    color: #59677b;
+}
+
+.AdminSubscriptionDemo footer {
+    padding: 18px 22px;
+    color: #65758a;
+    font-size: 14px;
+}*/
+

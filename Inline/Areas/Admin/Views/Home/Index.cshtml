@@ -1,4 +1,41 @@
-﻿@{
-    ViewData["Title"] = "平台首頁";
+<h1>我是index頁面- h1</h1>
+<span>我是span</span>
+<a>hihihihih</a>
+
+
+
+
+@{
+	ViewData["Title"] = "商家訂閱紀錄";
 }
-<h1>平台首頁</h1>
+@*
+//以下為AI生成假資料，可刪	
+<article class="AdminSubscriptionDemo">
+<form onsubmit="return false"><input type="search" aria-label="搜尋商家" placeholder="搜尋商家名稱或訂閱編號"><select aria-label="訂閱狀態"><option value="">全部狀態</option><option>訂閱中</option><option>即將到期</option><option>已到期</option></select></form>
+<div>
+<table>
+<thead>
+<tr><th>訂閱編號</th><th>商家名稱</th><th>方案</th><th>起始日</th><th>到期日</th><th>狀態</th></tr></thead>
+<tbody>
+<tr><td>SUB-106</td><td>茶六・朝富店</td><td>年繳</td><td>2026/12/20</td><td>2027/12/19</td><td><span class="">訂閱中</span></td></tr>
+<tr><td>SUB-105</td><td>無老鍋・台中店</td><td>年繳</td><td>2026/11/15</td><td>2027/11/14</td><td><span class="">訂閱中</span></td></tr>
+<tr><td>SUB-104</td><td>山嶼食堂</td><td>年繳</td><td>2026/01/05</td><td>2027/01/04</td><td><span class="soon">即將到期</span></td></tr>
+<tr><td>SUB-103</td><td>日禾小館</td><td>年繳</td><td>2026/06/12</td><td>2027/06/11</td><td><span class="">訂閱中</span></td></tr>
+<tr><td>SUB-102</td><td>木森咖啡</td><td>年繳</td><td>2025/12/01</td><td>2026/11/30</td><td><span class="past">已到期</span></td></tr>
+<tr><td>SUB-101</td><td>春日餐桌</td><td>年繳</td><td>2025/12/01</td><td>2026/11/30</td><td><span class="past">已到期</span></td></tr></tbody></table></div>
+<footer>共 6 筆紀錄</footer></article>
+@section Scripts {
+<script>
+const search=document.querySelector('input'), statusFilter=document.querySelector('select');
+function filterRows(){
+ let count=0;
+ document.querySelectorAll('tbody tr').forEach(row=>{
+  row.hidden=!(row.cells[0].textContent+row.cells[1].textContent).toLowerCase().includes(search.value.trim().toLowerCase()) ||
+   (statusFilter.value!=='' && row.cells[5].textContent!==statusFilter.value);
+  if(!row.hidden) count++;
+ });
+ document.querySelector('footer').textContent=count ? '共 '+count+' 筆紀錄' : '查無符合條件的紀錄';
+}
+search.oninput=statusFilter.onchange=filterRows;
+</script>
+} *@

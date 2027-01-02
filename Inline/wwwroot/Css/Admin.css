@@ -1,12 +1,259 @@
-﻿* {
+﻿/* Layout 框架排版：保留原淡藍色背景，不在 body / main 設定可繼承的文字樣式。 */
+body.AdminLayout,
+#AdminSide,
+#AdminSide *,
+body.AdminLayout > main.Main,
+body.AdminLayout > main.Main > .AdminPageTitle,
+body.AdminLayout > main.Main > .AdminPageHeader,
+body.AdminLayout > main.Main > .AdminPageHeader * {
     box-sizing: border-box;
 }
 
-body {
+body.AdminLayout {
     margin: 0;
-    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: #eef2f7;
 }
 
-.Main {
-    padding: 16px 20px;
+#AdminSide {
+    overflow: auto;
+    background: #162f4b;
+    color: white;
+    font: 20px/1.6 Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+    padding: 32px 0px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 230px;
+}
+
+#AdminSide strong {
+    display: block;
+    font: bold 30px Arial;
+    letter-spacing: -1px;
+    margin: 0 15px 48px;
+}
+
+#AdminSide strong i {
+    color: #71d5c3;
+}
+
+#AdminSide small {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-left: 12px;
+}
+
+#AdminNav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #cfdae7;
+    padding: 18px 16px;
+    text-decoration: none;
+    margin: 6px 0px;
+    border-radius: 8px;
+}
+
+#AdminNav a:hover,
+#AdminNav a.active {
+    background: #2b4c6e;
+    color: white;
+}
+
+#AdminSide svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+}
+
+body.AdminLayout > main.Main {
+    margin-left: 230px;
+    padding: 36px 5vw;
+}
+
+body.AdminLayout > main.Main > .AdminPageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* 原 body 的文字樣式僅保留在 Layout 自己的頁首與標題。 */
+body.AdminLayout > main.Main > .AdminPageHeader,
+body.AdminLayout > main.Main > .AdminPageTitle {
+    font-family: Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+body.AdminLayout > main.Main > .AdminPageHeader {
+    color: #61748a;
+    border-bottom: 1px solid #dce3ea;
+    padding-bottom: 20px;
+}
+
+body.AdminLayout > main.Main > .AdminPageTitle {
+    color: #172a42;
+    font-size: 28px;
+    margin: 32px 0 24px;
+}
+
+#AdminSide span,
+body.AdminLayout > main.Main > .AdminPageHeader span {
+    background: #e0f5ef;
+    color: #116854;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+@media (max-width: 960px) {
+    body.AdminLayout > main.Main {
+        padding: 24px 4vw;
+    }
+}
+
+/* 登入人員資訊 */
+#AdminSide {
+    display: flex;
+    flex-direction: column;
+}
+
+#AdminSide .Who {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding: 10px 14px;
+    font-size: 14px;
+    overflow: visible;
+    overflow-wrap: anywhere;
+}
+
+#AdminSide .Who strong {
+    margin: 0;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: normal;
+}
+
+#AdminSide .Who span {
+    background: none;
+    padding: 0;
+    color: #cfdae7;
+    font-size: inherit;
+}
+
+#AdminSide .Who .Logout {
+    margin-left: auto;
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: #cfdae7;
+    cursor: not-allowed;
+}
+
+/* 開發端側欄：桌機常駐，平板展開時覆蓋內容 */
+#AdminSide {
+    z-index: 2;
+}
+
+#AdminSide .NavText,
+#AdminSide .NavPrefix {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font: inherit;
+}
+
+#AdminSide .MenuBtn {
+    display: none;
+}
+
+@media (max-width: 1280px) {
+    #AdminSide {
+        width: 76px;
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    body.AdminLayout > main.Main {
+        margin-left: 76px;
+    }
+
+    #AdminSide .MenuBtn {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 76px;
+        height: 48px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    #AdminSide .MenuBtn:hover {
+        background: #2b4c6e;
+    }
+
+    #AdminSide .MenuBtn:focus-visible {
+        outline: 2px solid white;
+        outline-offset: -4px;
+    }
+
+    #AdminSide > strong {
+        position: absolute;
+        top: 12px;
+        left: 52px;
+        margin: 0;
+        font-size: 20px;
+    }
+
+    #AdminSide small {
+        margin-left: 6px;
+        font-size: 12px;
+    }
+
+    #AdminNav a {
+        padding: 14px 16px;
+        white-space: nowrap;
+    }
+
+    #AdminNav svg {
+        flex: none;
+    }
+
+    #AdminSide:not(.NavOpen) > strong,
+    #AdminSide:not(.NavOpen) .NavPrefix,
+    #AdminSide:not(.NavOpen) .Who {
+        display: none;
+    }
+
+    #AdminSide.NavOpen .MenuBtn {
+        width: 52px;
+    }
+
+    #AdminSide:not(.NavOpen) #AdminNav a {
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 12px 0;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    #AdminSide:not(.NavOpen) #AdminNav svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    #AdminSide.NavOpen {
+        width: 200px;
+        box-shadow: 6px 0 18px #172a4226;
+    }
 }
